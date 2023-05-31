@@ -4,7 +4,7 @@ This feature aims to give content creators the ability to store user-specific st
 
 ## Overview
 
-Without an easy, reliable way for VRChat worlds to maintain persistent data or save state, content creators are left with limited creative options. PWI bridges this gap by providing a system to store arbitrary string data on a local database for each user.
+Without an easy, reliable way for VRChat worlds to maintain persistent data or save states, it is yet another way creators are limited when it comes to creating content in VRC. PWI tries to bridge this gap by providing a system to store arbitrary string data on a local database for each user.
 
 ## Limitations
 
