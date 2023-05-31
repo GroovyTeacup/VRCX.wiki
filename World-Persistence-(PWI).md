@@ -26,7 +26,7 @@ The data is stored as key-value pairs in the database with each world having a u
 
 **Example request**: `http://127.0.0.1:22500/vrcx/data/get?key=test`
 
-3. Store data in the local database by logging data to VRChat's log file, adhering to following format. Not following this format or not providing a valid connection key will result in the data not being stored. Test your requests!
+3. Store data in the local database by logging data to VRChat's log file, adhering to following format. Not following this format or not providing a valid connection key will result in the data not being stored. Test your requests! Use [VRCJson](https://docs.vrchat.com/docs/vrcjson) for parsing and serializing json
 
 **Example request**: `[VRCX-World] {"requestType": "store", "connectionKey": "test-connection-key", "key": "test", "value": "testvalue"}`
 
