@@ -20,13 +20,13 @@ The data is stored as key-value pairs in the database with each world having a u
 
 ## Usage: Overview
 
-1. Initialize a valid connection to VRCX using the `/vrcx/init` endpoint. This will provide a connection key in the response, necessary for storing new data. You can do this and the following requests with [Udon String Loading](https://docs.vrchat.com/docs/string-loading)
+1. Initialize a valid connection to VRCX using the `/vrcx/init` endpoint. This will provide a connection key in the response, necessary for storing new data. You can make this and the following requests with [Udon String Loading](https://docs.vrchat.com/docs/string-loading)
 
-2. Retrieve data using the `/vrcx/get` or `/vrcx/getbulk` endpoints to request data from the database using specific keys. You can define the URLs needed for the keys you want to retrieve at compile time and request them afterwards.
+2. Retrieve data using the `/vrcx/get` or `/vrcx/getbulk` endpoints to request data from the database using specific keys. You can define the URLs needed for the keys you want to retrieve at compile time and request them afterwards. You don't need a connection key for this.
 
 Example request: `http://127.0.0.1:/vrcx/get?key=test`
 
-3. Store data in the local database by logging data to VRChat's log file, adhering to a specific format.
+3. Store data in the local database by logging data to VRChat's log file, adhering to following format. Not following this format or not providing a valid connection key will result in the data not being stored.
 
 Example request: `[VRCX-World] {"requestType": "store", "connectionKey": "test-connection-key", "key": "test", "value": "testvalue"}`
 
