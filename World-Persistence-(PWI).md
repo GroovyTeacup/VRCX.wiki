@@ -24,12 +24,13 @@ The data is stored as key-value pairs in the database with each world having a u
 
 2. Retrieve data using the `/vrcx/get` or `/vrcx/getbulk` endpoints to request data from the database using specific keys. You can define the URLs needed for the keys you want to retrieve at compile time and request them afterwards. You don't need a connection key for this.
 
-Example request: `http://127.0.0.1:/vrcx/get?key=test`
+**Example request**: `http://127.0.0.1:/vrcx/get?key=test`
 
-3. Store data in the local database by logging data to VRChat's log file, adhering to following format. Not following this format or not providing a valid connection key will result in the data not being stored.
+3. Store data in the local database by logging data to VRChat's log file, adhering to following format. Not following this format or not providing a valid connection key will result in the data not being stored. Test your requests!
 
-Example request: `[VRCX-World] {"requestType": "store", "connectionKey": "test-connection-key", "key": "test", "value": "testvalue"}`
+**Example request**: `[VRCX-World] {"requestType": "store", "connectionKey": "test-connection-key", "key": "test", "value": "testvalue"}`
 
+[**Example UdonSharpBehaviour**](https://gist.github.com/GroovyTeacup/73e71979043b5a57eb146d0a02e90ed0)
 
 # Endpoints
 
@@ -66,6 +67,7 @@ Example request: `[VRCX-World] {"requestType": "store", "connectionKey": "test-c
 **Parameters:**
 
 - `key`: (string) The key to retrieve the value of.
+- `world`: (string) (Optional) A world ID to retrieve the given key from. The world in question must allow external reads otherwise the request will fail. If the world specified isn't in the DB or doesn't allow external reads, `ok` will be false, `error` will have a message with details, and `data` will be null with code `200`.
 
 **Response:** JSON object with the following properties:
 
