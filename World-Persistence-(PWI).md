@@ -24,7 +24,7 @@ The data is stored as key-value pairs in the database with each world having a u
 
 2. Retrieve data using the `/vrcx/get` or `/vrcx/getbulk` endpoints to request data from the database using specific keys. You can define the URLs needed for the keys you want to retrieve at compile time and request them afterwards. You don't need a connection key for this.
 
-**Example request**: `http://127.0.0.1:/vrcx/get?key=test`
+**Example request**: `http://127.0.0.1:22500/vrcx/get?key=test`
 
 3. Store data in the local database by logging data to VRChat's log file, adhering to following format. Not following this format or not providing a valid connection key will result in the data not being stored. Test your requests!
 
