@@ -20,9 +20,9 @@ The data is stored as key-value pairs in the database with each world having a u
 
 ## Usage: Overview
 
-1. Initialize a valid connection to VRCX using the `/vrcx/init` endpoint. This will provide a connection key in the response, necessary for storing new data. You can make this and the following requests with [Udon String Loading](https://docs.vrchat.com/docs/string-loading)
+1. Initialize a valid connection to VRCX using the `/vrcx/data/init` endpoint. This will provide a connection key in the response, necessary for storing new data. You can make this and the following requests with [Udon String Loading](https://docs.vrchat.com/docs/string-loading)
 
-2. Retrieve data using the `/vrcx/get` or `/vrcx/getbulk` endpoints to request data from the database using specific keys. You can define the URLs needed for the keys you want to retrieve at compile time and request them afterwards. You don't need a connection key for this.
+2. Retrieve data using the `/vrcx/data/get` or `/vrcx/data/getbulk` endpoints to request data from the database using specific keys. You can define the URLs needed for the keys you want to retrieve at compile time and request them afterwards. You don't need a connection key for this.
 
 **Example request**: `http://127.0.0.1:22500/vrcx/get?key=test`
 
@@ -34,11 +34,11 @@ The data is stored as key-value pairs in the database with each world having a u
 
 # Endpoints
 
-## /vrcx/init
+## /vrcx/data/init
 
 **Description:** Initializes a connection to PWI. This must be called before any other endpoints or logging can be used.
 
-**URL:** `/vrcx/init`
+**URL:** `/vrcx/data/init`
 
 **Parameters:**
 
@@ -56,13 +56,13 @@ The data is stored as key-value pairs in the database with each world having a u
 - `500 Internal Server Error`: VRCX failed to get the current world id for some reason.
 - `503 Service Unavailable`: The VRCX world data service is not yet initialized or is currently loading.
 
-## /vrcx/get
+## /vrcx/data/get
 
 **Description:** Retrieves a single value from the local database.
 
-**URL:** `/vrcx/get`
+**URL:** `/vrcx/data/get`
 
-**Example Request:** `http://127.0.0.1:22500/vrcx/get?key=test`
+**Example Request:** `http://127.0.0.1:22500/vrcx/data/get?key=test`
 
 **Parameters:**
 
@@ -82,13 +82,13 @@ The data is stored as key-value pairs in the database with each world having a u
 - `404 Not Found`: The key was not found in the local database.
 - `503 Service Unavailable`: The VRCX world data service is not yet initialized or is currently loading.
 
-## /vrcx/getbulk
+## /vrcx/data/getbulk
 
 **Description:** Retrieves multiple values from the local database.
 
-**URL:** `/vrcx/getbulk`
+**URL:** `/vrcx/data/getbulk`
 
-**Example Request:** `http://127.0.0.1:22500/vrcx/getbulk?keys=test,test2`
+**Example Request:** `http://127.0.0.1:22500/vrcx/data/getbulk?keys=test,test2`
 
 **Parameters:**
 
