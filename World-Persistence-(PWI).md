@@ -36,6 +36,10 @@ The data is stored as key-value pairs in the database with each world having a u
 
 # Endpoints
 
+## /vrcx/status
+
+**Description:** This endpoint just returns a blank '200 OK' response when called. You can use it to check if VRCX is running and initialized on the user's machine.
+
 ## /vrcx/data/init
 
 **Description:** Initializes a connection to PWI. This must be called before any other endpoints or logging can be used.
