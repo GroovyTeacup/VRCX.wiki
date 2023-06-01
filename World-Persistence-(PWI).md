@@ -55,7 +55,7 @@ The data is stored as key-value pairs in the database with each world having a u
 **Response:** JSON object with the following properties:
 
 - `ok`: (boolean) Indicates whether the request was successful.
-- `data`: (string) The connection key for the current world. Null if request failed.
+- `data`: (string) The connection key for the current world. Null if request failed or data is not present.
 - `error`: (string) Contains an error message if the request was not successful. Null otherwise.
 
 **Status Codes:**
